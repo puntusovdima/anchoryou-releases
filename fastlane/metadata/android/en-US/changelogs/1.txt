@@ -1,11 +1,8 @@
-Initial public release of AnchorYou (v0.1.0):
-- Single-task Today queue with gesture actions and natural-language capture
-- Adaptive drift detection and UsageStatsManager baseline learning
-- Strict, Guardrail, and Awareness focus enforcement modes with Emergency Access
+Initial release of AnchorYou (v0.1.0):
+- Single-task Today queue with gestures and natural-language capture
+- Local adaptive drift detection and UsageStats baselines
+- Awareness, Guardrail, and Strict focus modes with Emergency Access
 - Optional AccessibilityService address-bar domain guard
-- Built-in offline Focus Coach with optional BYOK OpenAI-compatible provider
-- Pomodoro timer with bundled CC0 soundscapes and evolving ambient synth
-- Optional offline voice capture via sherpa-onnx
-- Obsidian Second Brain vault sync and task routing
-- Redesigned You focus rhythm view, Settings screen, and launcher icon
-- Targets Android 16 (API 36) with 16 KB page alignment support
+- Offline Focus Coach (+ optional BYOK AI) and Obsidian vault sync
+- Pomodoro timer with CC0 ambient soundscapes & optional offline voice
+- Android 16 (API 36) target with 16 KB page alignment
