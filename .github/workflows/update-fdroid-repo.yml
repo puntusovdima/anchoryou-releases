@@ -66,7 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           WORK="$RUNNER_TEMP/fdroid_work"
-          mkdir -p "$WORK/repo" "$WORK/metadata/com.anchorfocus.app/en-US/changelogs" "$WORK/metadata/com.anchorfocus.app/en-US/images"
+          mkdir -p "$WORK/repo" "$WORK/metadata/com.anchoryou.app/en-US/changelogs" "$WORK/metadata/com.anchoryou.app/en-US/images"
 
           # Decode repo signing keystore
           echo "$FDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/fdroid-repo.jks"
@@ -74,9 +74,9 @@ jobs:
 
           # Write fdroidserver config.yml (must be chmod 600)
           cat > "$WORK/config.yml" <<EOF
-          repo_url: "https://puntusovdima.github.io/anchor-releases/fdroid/repo"
-          repo_name: "Anchor Focus"
-          repo_description: "Self-hosted F-Droid repository for Anchor Focus signed Android releases."
+          repo_url: "https://puntusovdima.github.io/anchoryou-releases/fdroid/repo"
+          repo_name: "AnchorYou"
+          repo_description: "Self-hosted F-Droid repository for AnchorYou signed Android releases."
           archive_older: 3
           sdk_path: "${ANDROID_HOME}"
           keystore: "${RUNNER_TEMP}/fdroid-repo.jks"
@@ -87,8 +87,8 @@ jobs:
           chmod 600 "$WORK/config.yml"
 
           # Copy app metadata and Fastlane store assets
-          cp fdroid/metadata/com.anchorfocus.app.yml "$WORK/metadata/com.anchorfocus.app.yml"
-          cp -r fastlane/metadata/android/en-US/* "$WORK/metadata/com.anchorfocus.app/en-US/"
+          cp fdroid/metadata/com.anchoryou.app.yml "$WORK/metadata/com.anchoryou.app.yml"
+          cp -r fastlane/metadata/android/en-US/* "$WORK/metadata/com.anchoryou.app/en-US/"
 
           # Download APKs from the latest 3 releases
           TAGS=$(gh release list --repo "${{ github.repository }}" --limit 3 --json tagName --jq '.[].tagName')
@@ -104,12 +104,12 @@ jobs:
             VCODE=$("$BUILD_TOOLS_DIR/aapt2" dump badging "$APK" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -n 1)
             BASE_CODE=$(( VCODE / 10 ))
             echo "APK $(basename "$APK") -> versionCode=$VCODE (base=$BASE_CODE)"
-            TARGET_CL="$WORK/metadata/com.anchorfocus.app/en-US/changelogs/${VCODE}.txt"
+            TARGET_CL="$WORK/metadata/com.anchoryou.app/en-US/changelogs/${VCODE}.txt"
             if [ ! -f "$TARGET_CL" ]; then
-              if [ -f "$WORK/metadata/com.anchorfocus.app/en-US/changelogs/${BASE_CODE}.txt" ]; then
-                cp "$WORK/metadata/com.anchorfocus.app/en-US/changelogs/${BASE_CODE}.txt" "$TARGET_CL"
-              elif [ -f "$WORK/metadata/com.anchorfocus.app/en-US/changelogs/1.txt" ]; then
-                cp "$WORK/metadata/com.anchorfocus.app/en-US/changelogs/1.txt" "$TARGET_CL"
+              if [ -f "$WORK/metadata/com.anchoryou.app/en-US/changelogs/${BASE_CODE}.txt" ]; then
+                cp "$WORK/metadata/com.anchoryou.app/en-US/changelogs/${BASE_CODE}.txt" "$TARGET_CL"
+              elif [ -f "$WORK/metadata/com.anchoryou.app/en-US/changelogs/1.txt" ]; then
+                cp "$WORK/metadata/com.anchoryou.app/en-US/changelogs/1.txt" "$TARGET_CL"
               fi
             fi
           done
@@ -122,8 +122,8 @@ jobs:
           ls -la "$WORK/repo/"
           test -f "$WORK/repo/index-v1.jar"
           test -f "$WORK/repo/index-v2.json"
-          grep -q '"com.anchorfocus.app"' "$WORK/repo/index-v2.json"
-          echo "Verified com.anchorfocus.app is indexed in index-v2.json"
+          grep -q '"com.anchoryou.app"' "$WORK/repo/index-v2.json"
+          echo "Verified com.anchoryou.app is indexed in index-v2.json"
 
       - name: Assemble Pages artifact
         shell: bash

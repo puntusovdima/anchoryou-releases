@@ -1,4 +1,4 @@
-Initial public release of Anchor Focus (v0.1.0):
+Initial public release of AnchorYou (v0.1.0):
 - Single-task Today queue with gesture actions and natural-language capture
 - Adaptive drift detection and UsageStatsManager baseline learning
 - Strict, Guardrail, and Awareness focus enforcement modes with Emergency Access

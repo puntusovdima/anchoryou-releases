@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — Anchor Focus</title>
+  <title>Privacy Policy — AnchorYou</title>
   <style>
     :root { --bg: #f7f5f0; --card: #ffffff; --ink: #1e1d1a; --muted: #656157; --border: #e5e0d5; --accent: #2c4a3e; }
     * { box-sizing: border-box; }
@@ -20,18 +20,18 @@
 <body>
   <main class="wrap">
     <article class="card">
-      <h1>Privacy Policy for Anchor Focus</h1>
-      <p class="meta">Package: <code>com.anchorfocus.app</code> &middot; Effective date: December 28, 2026 &middot; Developer: Dmitrii Puntusov</p>
+      <h1>Privacy Policy for AnchorYou</h1>
+      <p class="meta">Package: <code>com.anchoryou.app</code> &middot; Effective date: December 28, 2026 &middot; Developer: Dmitrii Puntusov</p>
 
-      <p>Anchor Focus is designed as a <strong>private, local-first Android application</strong>. The developer does not operate backend servers, does not require user accounts, does not display advertisements, and does not collect analytics, telemetry, crash reports, or personal data.</p>
+      <p>AnchorYou is designed as a <strong>private, local-first Android application</strong>. The developer does not operate backend servers, does not require user accounts, does not display advertisements, and does not collect analytics, telemetry, crash reports, or personal data.</p>
 
       <h2>1. Data Stored on Your Device</h2>
-      <p>All tasks, focus session logs, app usage baselines, intervention rules, soundscape preferences, and audit history are stored locally on your device inside Anchor's private Room database. Android cloud backup is disabled (<code>allowBackup="false"</code>).</p>
+      <p>All tasks, focus session logs, app usage baselines, intervention rules, soundscape preferences, and audit history are stored locally on your device inside AnchorYou's private Room database. Android cloud backup is disabled (<code>allowBackup="false"</code>).</p>
 
       <h2>2. Permissions Used</h2>
       <ul>
         <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Used strictly on-device to compute per-app stopping baselines and detect duration drift or repeated-opening bursts during active focus sessions.</li>
-        <li><strong>Accessibility Service (<code>BIND_ACCESSIBILITY_SERVICE</code>, optional):</strong> Enabled only with your explicit consent to block selected distracting apps and check only the address-bar host domain in supported browsers during Focus sessions, Morning Lock, or Wind-down. Anchor never reads webpage contents, keystrokes, passwords, or private messages, and never performs autonomous actions.</li>
+        <li><strong>Accessibility Service (<code>BIND_ACCESSIBILITY_SERVICE</code>, optional):</strong> Enabled only with your explicit consent to block selected distracting apps and check only the address-bar host domain in supported browsers during Focus sessions, Morning Lock, or Wind-down. AnchorYou never reads webpage contents, keystrokes, passwords, or private messages, and never performs autonomous actions.</li>
         <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Used to display your focus intervention screen when a blocked app or domain is opened.</li>
         <li><strong>Calendar (<code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code>, optional):</strong> Used locally to display your schedule alongside tasks and save focus blocks to the calendar you choose.</li>
         <li><strong>Microphone (<code>RECORD_AUDIO</code>, optional):</strong> Used only when you actively trigger voice task capture. Audio is processed locally when using an offline <code>sherpa-onnx</code> model, or sent solely to your configured Gemini endpoint if you explicitly opt in to cloud transcription.</li>
@@ -40,7 +40,7 @@
       </ul>
 
       <h2>3. Optional Third-Party Connections</h2>
-      <p>Anchor works completely offline out of the box using its built-in rule-based coach and bundled CC0 soundscapes. Network access is used only if you explicitly choose one of the following optional features:</p>
+      <p>AnchorYou works completely offline out of the box using its built-in rule-based coach and bundled CC0 soundscapes. Network access is used only if you explicitly choose one of the following optional features:</p>
       <ul>
         <li><strong>Offline Voice Model Downloads:</strong> If you choose to download an on-device speech recognition model, your device downloads model files directly from Hugging Face (<code>huggingface.co</code>).</li>
         <li><strong>Bring-Your-Own-Key (BYOK) AI Coach / Voice:</strong> Disabled by default. If you configure your own API key and endpoint (e.g., Google Gemini, OpenCode Go, or a local Ollama server), minimal structured context or voice audio is sent directly from your device to that endpoint under your own account and that provider's privacy policy.</li>
@@ -48,18 +48,18 @@
       </ul>
 
       <h2>4. Data Sharing &amp; Deletion</h2>
-      <p>We do not sell, rent, or share any user data with third parties. Because all data resides locally on your device, you can delete everything at any time by clearing Anchor's app storage or uninstalling the app.</p>
+      <p>We do not sell, rent, or share any user data with third parties. Because all data resides locally on your device, you can delete everything at any time by clearing AnchorYou's app storage or uninstalling the app.</p>
 
       <h2>5. Children's Privacy</h2>
-      <p>Anchor does not knowingly collect personal information from anyone, including children under 13.</p>
+      <p>AnchorYou does not knowingly collect personal information from anyone, including children under 13.</p>
 
       <h2>6. Changes to This Policy</h2>
       <p>Updates to this policy will be published on this page with an updated effective date.</p>
 
       <h2>7. Contact</h2>
-      <p>Questions or privacy inquiries can be submitted via the <a href="https://github.com/puntusovdima/anchor-releases/issues">Anchor Releases issue tracker</a>.</p>
+      <p>Questions or privacy inquiries can be submitted via the <a href="https://github.com/puntusovdima/anchoryou-releases/issues">AnchorYou Releases issue tracker</a>.</p>
 
-      <p><a href="./">&larr; Back to Anchor Focus downloads</a></p>
+      <p><a href="./">&larr; Back to AnchorYou downloads</a></p>
     </article>
   </main>
 </body>

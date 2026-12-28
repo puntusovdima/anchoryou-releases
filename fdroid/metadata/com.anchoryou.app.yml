@@ -3,14 +3,14 @@ Categories:
   - Productivity
 License: Proprietary
 AuthorName: Dmitrii Puntusov
-WebSite: https://puntusovdima.github.io/anchor-releases/
-IssueTracker: https://github.com/puntusovdima/anchor-releases/issues
-Changelog: https://github.com/puntusovdima/anchor-releases/releases
+WebSite: https://puntusovdima.github.io/anchoryou-releases/
+IssueTracker: https://github.com/puntusovdima/anchoryou-releases/issues
+Changelog: https://github.com/puntusovdima/anchoryou-releases/releases
 
-AutoName: Anchor
+AutoName: AnchorYou
 Summary: Local-first adaptive focus, app blocking, Pomodoro soundscapes & Second Brain
 Description: |
-  Anchor is a private, local-first adaptive focus app for Android. No accounts,
+  AnchorYou is a private, local-first adaptive focus app for Android. No accounts,
   no ads, no cloud tracking, and no mandatory subscriptions.
 
   Features:
