@@ -23,12 +23,15 @@
       <h1>Privacy Policy for AnchorYou</h1>
       <p class="meta">Package: <code>com.anchoryou.app</code> &middot; Effective date: December 28, 2026 &middot; Developer: Dmitrii Puntusov</p>
 
-      <p>AnchorYou is designed as a <strong>private, local-first Android application</strong>. The developer does not operate backend servers, does not require user accounts, does not display advertisements, and does not collect analytics, telemetry, crash reports, or personal data.</p>
+      <p>AnchorYou is designed as a <strong>private, local-first Android application</strong>. The app does not require user accounts, does not display advertisements, and does not collect analytics, telemetry, crash reports, or personal data. This policy also covers the AnchorYou landing page, including the optional Google Play closed-testing application form described in Section 2.</p>
 
       <h2>1. Data Stored on Your Device</h2>
       <p>All tasks, focus session logs, app usage baselines, intervention rules, soundscape preferences, and audit history are stored locally on your device inside AnchorYou's private Room database. Android cloud backup is disabled (<code>allowBackup="false"</code>).</p>
 
-      <h2>2. Permissions Used</h2>
+      <h2>2. Google Play Closed-Testing Applications (Landing Page Only)</h2>
+      <p>If you apply to join AnchorYou's Google Play closed test through the form on the landing page, Google collects the email address of the Google account you are signed in with and your form response. We store the email address in a private Google Sheet and use it only to add your Google account to the Google Play closed-testing tester list and send you the opt-in link and related testing instructions. We do not use it for marketing or share it except with Google Play as needed for the closed test. The form is hosted by Google and handled with Google Forms, Google Sheets, Gmail/Apps Script, and Google Play, so Google's handling of your Google account data also follows Google's own privacy policy. You can request removal from the tester list at any time via the issue tracker in Section 8.</p>
+
+      <h2>3. Permissions Used</h2>
       <ul>
         <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Used strictly on-device to compute per-app stopping baselines and detect duration drift or repeated-opening bursts during active focus sessions.</li>
         <li><strong>Accessibility Service (<code>BIND_ACCESSIBILITY_SERVICE</code>, optional):</strong> Enabled only with your explicit consent to block selected distracting apps and check only the address-bar host domain in supported browsers during Focus sessions, Morning Lock, or Wind-down. AnchorYou never reads webpage contents, keystrokes, passwords, or private messages, and never performs autonomous actions.</li>
@@ -39,7 +42,7 @@
         <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used for local focus nudges, session status, and download progress.</li>
       </ul>
 
-      <h2>3. Optional Third-Party Connections</h2>
+      <h2>4. Optional Third-Party Connections</h2>
       <p>AnchorYou works completely offline out of the box using its built-in rule-based coach and bundled CC0 soundscapes. Network access is used only if you explicitly choose one of the following optional features:</p>
       <ul>
         <li><strong>Offline Voice Model Downloads:</strong> If you choose to download an on-device speech recognition model, your device downloads model files directly from Hugging Face (<code>huggingface.co</code>).</li>
@@ -47,16 +50,16 @@
         <li><strong>Obsidian Second Brain Vault (optional):</strong> Uses Android Storage Access Framework to read and write Markdown files only inside the folder you explicitly select on your device.</li>
       </ul>
 
-      <h2>4. Data Sharing &amp; Deletion</h2>
-      <p>We do not sell, rent, or share any user data with third parties. Because all data resides locally on your device, you can delete everything at any time by clearing AnchorYou's app storage or uninstalling the app.</p>
+      <h2>5. Data Sharing &amp; Deletion</h2>
+      <p>We do not sell, rent, or share any user data with third parties. App data resides locally on your device, so you can delete it at any time by clearing AnchorYou's app storage or uninstalling the app. Closed-testing application emails are stored only in the private Google Sheet described in Section 2 and are removed on request via the issue tracker in Section 8.</p>
 
-      <h2>5. Children's Privacy</h2>
+      <h2>6. Children's Privacy</h2>
       <p>AnchorYou does not knowingly collect personal information from anyone, including children under 13.</p>
 
-      <h2>6. Changes to This Policy</h2>
+      <h2>7. Changes to This Policy</h2>
       <p>Updates to this policy will be published on this page with an updated effective date.</p>
 
-      <h2>7. Contact</h2>
+      <h2>8. Contact</h2>
       <p>Questions or privacy inquiries can be submitted via the <a href="https://github.com/puntusovdima/anchoryou-releases/issues">AnchorYou Releases issue tracker</a>.</p>
 
       <p><a href="./">&larr; Back to AnchorYou downloads</a></p>

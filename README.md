@@ -47,9 +47,9 @@ Verify checksums against `SHA256SUMS.txt` attached to each release.
 
 ---
 
-## Option 4: Google Play
+## Option 4: Google Play (Closed Testing)
 
-Coming soon (Google Play Console submission prepared).
+AnchorYou is in closed testing on Google Play. [Apply on the landing page](https://puntusovdima.github.io/anchoryou-releases/#google-play) with the Google account you use on Google Play; we add testers in batches and email the opt-in link once the account is active.
 
 ---
 
