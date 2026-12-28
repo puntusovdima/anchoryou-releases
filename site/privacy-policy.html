@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Anchor Focus</title>
+  <style>
+    :root { --bg: #f7f5f0; --card: #ffffff; --ink: #1e1d1a; --muted: #656157; --border: #e5e0d5; --accent: #2c4a3e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .wrap { max-width: 740px; margin: 0 auto; padding: 40px 20px 64px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+    h1 { margin: 0 0 6px; font-size: 1.85rem; }
+    h2 { margin: 26px 0 8px; font-size: 1.15rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <article class="card">
+      <h1>Privacy Policy for Anchor Focus</h1>
+      <p class="meta">Package: <code>com.anchorfocus.app</code> &middot; Effective date: December 28, 2026 &middot; Developer: Dmitrii Puntusov</p>
+
+      <p>Anchor Focus is designed as a <strong>private, local-first Android application</strong>. The developer does not operate backend servers, does not require user accounts, does not display advertisements, and does not collect analytics, telemetry, crash reports, or personal data.</p>
+
+      <h2>1. Data Stored on Your Device</h2>
+      <p>All tasks, focus session logs, app usage baselines, intervention rules, soundscape preferences, and audit history are stored locally on your device inside Anchor's private Room database. Android cloud backup is disabled (<code>allowBackup="false"</code>).</p>
+
+      <h2>2. Permissions Used</h2>
+      <ul>
+        <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Used strictly on-device to compute per-app stopping baselines and detect duration drift or repeated-opening bursts during active focus sessions.</li>
+        <li><strong>Accessibility Service (<code>BIND_ACCESSIBILITY_SERVICE</code>, optional):</strong> Enabled only with your explicit consent to block selected distracting apps and check only the address-bar host domain in supported browsers during Focus sessions, Morning Lock, or Wind-down. Anchor never reads webpage contents, keystrokes, passwords, or private messages, and never performs autonomous actions.</li>
+        <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Used to display your focus intervention screen when a blocked app or domain is opened.</li>
+        <li><strong>Calendar (<code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code>, optional):</strong> Used locally to display your schedule alongside tasks and save focus blocks to the calendar you choose.</li>
+        <li><strong>Microphone (<code>RECORD_AUDIO</code>, optional):</strong> Used only when you actively trigger voice task capture. Audio is processed locally when using an offline <code>sherpa-onnx</code> model, or sent solely to your configured Gemini endpoint if you explicitly opt in to cloud transcription.</li>
+        <li><strong>Foreground Services &amp; Battery Optimization Exemption:</strong> Used to keep active focus timers, drift monitoring, Pomodoro ambient soundscapes, and user-initiated model downloads running reliably.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used for local focus nudges, session status, and download progress.</li>
+      </ul>
+
+      <h2>3. Optional Third-Party Connections</h2>
+      <p>Anchor works completely offline out of the box using its built-in rule-based coach and bundled CC0 soundscapes. Network access is used only if you explicitly choose one of the following optional features:</p>
+      <ul>
+        <li><strong>Offline Voice Model Downloads:</strong> If you choose to download an on-device speech recognition model, your device downloads model files directly from Hugging Face (<code>huggingface.co</code>).</li>
+        <li><strong>Bring-Your-Own-Key (BYOK) AI Coach / Voice:</strong> Disabled by default. If you configure your own API key and endpoint (e.g., Google Gemini, OpenCode Go, or a local Ollama server), minimal structured context or voice audio is sent directly from your device to that endpoint under your own account and that provider's privacy policy.</li>
+        <li><strong>Obsidian Second Brain Vault (optional):</strong> Uses Android Storage Access Framework to read and write Markdown files only inside the folder you explicitly select on your device.</li>
+      </ul>
+
+      <h2>4. Data Sharing &amp; Deletion</h2>
+      <p>We do not sell, rent, or share any user data with third parties. Because all data resides locally on your device, you can delete everything at any time by clearing Anchor's app storage or uninstalling the app.</p>
+
+      <h2>5. Children's Privacy</h2>
+      <p>Anchor does not knowingly collect personal information from anyone, including children under 13.</p>
+
+      <h2>6. Changes to This Policy</h2>
+      <p>Updates to this policy will be published on this page with an updated effective date.</p>
+
+      <h2>7. Contact</h2>
+      <p>Questions or privacy inquiries can be submitted via the <a href="https://github.com/puntusovdima/anchor-releases/issues">Anchor Releases issue tracker</a>.</p>
+
+      <p><a href="./">&larr; Back to Anchor Focus downloads</a></p>
+    </article>
+  </main>
+</body>
+</html>

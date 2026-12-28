@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anchor Focus — Downloads, Obtainium &amp; F-Droid</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --ink: #1e1d1a;
+      --muted: #656157;
+      --border: #e5e0d5;
+      --accent: #2c4a3e;
+      --accent-hover: #21382f;
+      --code-bg: #f1ede4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    header img {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn.secondary {
+      background: transparent;
+      color: var(--accent);
+    }
+    .btn.secondary:hover { background: var(--code-bg); }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      background: var(--code-bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+      display: block;
+      margin-top: 8px;
+      color: var(--ink);
+    }
+    footer {
+      margin-top: 32px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <img src="icon.png" alt="Anchor app icon" />
+      <div>
+        <h1>Anchor Focus</h1>
+        <p class="subtitle">Local-first adaptive focus, app blocking, Pomodoro soundscapes &amp; Second Brain.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Obtainium (Recommended)</h2>
+      <p>Track and auto-update signed APKs directly from GitHub Releases with architecture filtering.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/puntusovdima/anchor-releases">Add to Obtainium</a>
+        <a class="btn secondary" href="obtainium.json" download="anchor-obtainium.json">Download Config JSON</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>F-Droid Repository</h2>
+      <p>Add Anchor's signed self-hosted F-Droid repository to F-Droid, Droid-ify, or Neo Store.</p>
+      <div class="btn-row">
+        <a class="btn" href="fdroidrepos://puntusovdima.github.io/anchor-releases/fdroid/repo?fingerprint=FD7990058DE363645ADEE9F8C09611AE30AE91C07B6A2A1EBABCFCA14639634A">Add to F-Droid</a>
+        <button class="btn secondary" type="button" onclick="navigator.clipboard.writeText('https://puntusovdima.github.io/anchor-releases/fdroid/repo')">Copy Repo URL</button>
+      </div>
+      <span class="mono">https://puntusovdima.github.io/anchor-releases/fdroid/repo</span>
+      <span class="mono">Fingerprint: FD7990058DE363645ADEE9F8C09611AE30AE91C07B6A2A1EBABCFCA14639634A</span>
+    </section>
+
+    <section class="card">
+      <h2>Direct APK Download</h2>
+      <p>Grab the latest signed APK directly from GitHub Releases (<code>arm64-v8a</code> recommended for most phones). Verify integrity using <code>SHA256SUMS.txt</code>.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://github.com/puntusovdima/anchor-releases/releases/latest">Latest GitHub Release</a>
+        <a class="btn secondary" href="https://github.com/puntusovdima/anchor-releases/releases">All Releases</a>
+      </div>
+      <span class="mono">App Signing SHA-256: 11:45:8C:45:7B:FB:3D:17:CB:04:D1:C6:B7:F7:C7:19:A4:00:8A:EF:1D:A3:6D:24:E4:1E:83:4A:F3:E7:3A:9E</span>
+    </section>
+
+    <section class="card">
+      <h2>Google Play</h2>
+      <p>Google Play Store listing is coming soon.</p>
+    </section>
+
+    <footer>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="https://github.com/puntusovdima/anchor-releases">Releases Repo</a>
+      <a href="https://github.com/puntusovdima/anchor-releases/issues">Report an Issue</a>
+    </footer>
+  </main>
+</body>
+</html>

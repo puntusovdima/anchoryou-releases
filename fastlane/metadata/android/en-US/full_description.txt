@@ -1,0 +1,15 @@
+Anchor is a private, local-first adaptive focus app for Android. No accounts, no ads, no cloud tracking, and no mandatory subscriptions.
+
+What Anchor does:
+- Single-Task Today Queue: Capture tasks quickly (including natural-language cues and duration estimates), reorder freely, and keep exactly one active task while focusing.
+- Adaptive Drift Detection: Learns explainable per-app stopping baselines locally from UsageStatsManager history (excluding idle/screen-off time and doomscroll outliers) and catches both duration drift and repeated-opening bursts.
+- Calm Guardrails & Firm Blocking: Choose between Awareness nudges, Guardrail pauses, or Strict session blocking. Optional opt-in AccessibilityService guard blocks selected browser domains using only the address bar host domain — never page contents, passwords, or keystrokes.
+- Emergency Access & Safety Allowlist: Emergency 5-minute bypass is always available and audited. Dialer, emergency, launcher, settings, system UI, and permission controller are permanently allowlisted so you are never locked out.
+- Built-In Offline Focus Coach (+ Optional BYOK AI): Ships with an offline rule-based coach that respects strict deterministic policy limits. Optionally connect your own Gemini, OpenCode Go, or local Ollama endpoint — off by default.
+- Pomodoro Ambient Soundscapes: Built-in CC0 rain, forest, ocean, and night soundscapes blended with an evolving ambient synth engine and gentle singing-bowl chimes.
+- Offline Voice Capture (Optional): Powered by sherpa-onnx on-device speech recognition. Downloadable models are fetched directly from Hugging Face only when you opt in.
+- Obsidian Second Brain Sync (Optional): Connect a local Obsidian vault via Android Storage Access Framework to route captured tasks and notes into your Markdown workflow.
+- Weekly Rhythm & Reflection: Honest local metrics on completed tasks, focus minutes, drift patterns, and one concrete weekly adjustment.
+
+Privacy by design:
+All tasks, focus history, baselines, policies, and audit logs live strictly on your device in a local Room database.

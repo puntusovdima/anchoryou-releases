@@ -1,0 +1,11 @@
+Initial public release of Anchor Focus (v0.1.0):
+- Single-task Today queue with gesture actions and natural-language capture
+- Adaptive drift detection and UsageStatsManager baseline learning
+- Strict, Guardrail, and Awareness focus enforcement modes with Emergency Access
+- Optional AccessibilityService address-bar domain guard
+- Built-in offline Focus Coach with optional BYOK OpenAI-compatible provider
+- Pomodoro timer with bundled CC0 soundscapes and evolving ambient synth
+- Optional offline voice capture via sherpa-onnx
+- Obsidian Second Brain vault sync and task routing
+- Redesigned You focus rhythm view, Settings screen, and launcher icon
+- Targets Android 16 (API 36) with 16 KB page alignment support

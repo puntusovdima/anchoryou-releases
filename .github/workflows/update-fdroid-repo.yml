@@ -1,0 +1,148 @@
+name: Update F-Droid Repo & Deploy Pages
+
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout releases repo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install fdroidserver and locate Android build-tools
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/fdroid-venv"
+          "$RUNNER_TEMP/fdroid-venv/bin/pip" install --upgrade pip fdroidserver
+          echo "$RUNNER_TEMP/fdroid-venv/bin" >> "$GITHUB_PATH"
+
+          if [ -z "${ANDROID_HOME:-}" ] && [ -d "/usr/local/lib/android/sdk" ]; then
+            echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
+            SDK_ROOT="/usr/local/lib/android/sdk"
+          else
+            SDK_ROOT="$ANDROID_HOME"
+          fi
+          BT_DIR=$(find "$SDK_ROOT/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
+          echo "Using build-tools: $BT_DIR"
+          echo "$BT_DIR" >> "$GITHUB_PATH"
+          echo "BUILD_TOOLS_DIR=$BT_DIR" >> "$GITHUB_ENV"
+          "$BT_DIR/aapt2" version
+
+      - name: Prepare F-Droid workspace and download release APKs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
+          FDROID_KEY_ALIAS: ${{ secrets.FDROID_KEY_ALIAS }}
+          FDROID_KEY_PASSWORD: ${{ secrets.FDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/fdroid_work"
+          mkdir -p "$WORK/repo" "$WORK/metadata/com.anchorfocus.app/en-US/changelogs" "$WORK/metadata/com.anchorfocus.app/en-US/images"
+
+          # Decode repo signing keystore
+          echo "$FDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/fdroid-repo.jks"
+          chmod 600 "$RUNNER_TEMP/fdroid-repo.jks"
+
+          # Write fdroidserver config.yml (must be chmod 600)
+          cat > "$WORK/config.yml" <<EOF
+          repo_url: "https://puntusovdima.github.io/anchor-releases/fdroid/repo"
+          repo_name: "Anchor Focus"
+          repo_description: "Self-hosted F-Droid repository for Anchor Focus signed Android releases."
+          archive_older: 3
+          sdk_path: "${ANDROID_HOME}"
+          keystore: "${RUNNER_TEMP}/fdroid-repo.jks"
+          keystorepass: "${FDROID_KEYSTORE_PASSWORD}"
+          repo_keyalias: "${FDROID_KEY_ALIAS}"
+          keypass: "${FDROID_KEY_PASSWORD}"
+          EOF
+          chmod 600 "$WORK/config.yml"
+
+          # Copy app metadata and Fastlane store assets
+          cp fdroid/metadata/com.anchorfocus.app.yml "$WORK/metadata/com.anchorfocus.app.yml"
+          cp -r fastlane/metadata/android/en-US/* "$WORK/metadata/com.anchorfocus.app/en-US/"
+
+          # Download APKs from the latest 3 releases
+          TAGS=$(gh release list --repo "${{ github.repository }}" --limit 3 --json tagName --jq '.[].tagName')
+          for TAG in $TAGS; do
+            echo "Downloading APKs for release $TAG..."
+            gh release download "$TAG" --repo "${{ github.repository }}" --pattern "*.apk" --dir "$WORK/repo" --clobber || true
+          done
+
+          ls -lh "$WORK/repo/"
+
+          # Ensure every APK versionCode has a matching changelog file
+          for APK in "$WORK/repo/"*.apk; do
+            VCODE=$("$BUILD_TOOLS_DIR/aapt2" dump badging "$APK" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -n 1)
+            BASE_CODE=$(( VCODE / 10 ))
+            echo "APK $(basename "$APK") -> versionCode=$VCODE (base=$BASE_CODE)"
+            TARGET_CL="$WORK/metadata/com.anchorfocus.app/en-US/changelogs/${VCODE}.txt"
+            if [ ! -f "$TARGET_CL" ]; then
+              if [ -f "$WORK/metadata/com.anchorfocus.app/en-US/changelogs/${BASE_CODE}.txt" ]; then
+                cp "$WORK/metadata/com.anchorfocus.app/en-US/changelogs/${BASE_CODE}.txt" "$TARGET_CL"
+              elif [ -f "$WORK/metadata/com.anchorfocus.app/en-US/changelogs/1.txt" ]; then
+                cp "$WORK/metadata/com.anchorfocus.app/en-US/changelogs/1.txt" "$TARGET_CL"
+              fi
+            fi
+          done
+
+          # Build F-Droid repo index (v1 + v2)
+          cd "$WORK"
+          fdroid update --create-metadata --use-date-from-apk --pretty
+
+          # Verify generated index
+          ls -la "$WORK/repo/"
+          test -f "$WORK/repo/index-v1.jar"
+          test -f "$WORK/repo/index-v2.json"
+          grep -q '"com.anchorfocus.app"' "$WORK/repo/index-v2.json"
+          echo "Verified com.anchorfocus.app is indexed in index-v2.json"
+
+      - name: Assemble Pages artifact
+        shell: bash
+        run: |
+          mkdir -p _site/fdroid/repo
+          cp -r site/* _site/
+          cp -r "$RUNNER_TEMP/fdroid_work/repo/"* _site/fdroid/repo/
+          touch _site/.nojekyll
+          ls -la _site/ _site/fdroid/repo/
+
+      - name: Clean up keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/fdroid-repo.jks" "$RUNNER_TEMP/fdroid_work/config.yml"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

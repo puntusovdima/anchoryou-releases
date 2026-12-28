@@ -1,0 +1,26 @@
+Categories:
+  - Time
+  - Productivity
+License: Proprietary
+AuthorName: Dmitrii Puntusov
+WebSite: https://puntusovdima.github.io/anchor-releases/
+IssueTracker: https://github.com/puntusovdima/anchor-releases/issues
+Changelog: https://github.com/puntusovdima/anchor-releases/releases
+
+AutoName: Anchor
+Summary: Local-first adaptive focus, app blocking, Pomodoro soundscapes & Second Brain
+Description: |
+  Anchor is a private, local-first adaptive focus app for Android. No accounts,
+  no ads, no cloud tracking, and no mandatory subscriptions.
+
+  Features:
+  - Single-task Today queue with gesture actions and natural-language capture
+  - Adaptive drift detection powered locally by UsageStatsManager history
+  - Calm guardrails and firm app/browser domain blocking with Emergency Access
+  - Built-in offline Focus Coach with optional BYOK OpenAI-compatible provider
+  - Pomodoro timer with bundled CC0 soundscapes and evolving ambient synth
+  - Optional offline voice capture powered by sherpa-onnx
+  - Obsidian Second Brain vault sync and task routing
+
+  Source code is currently private while signed APKs are published free of
+  charge via this self-hosted F-Droid repository and GitHub Releases.
