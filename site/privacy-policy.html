@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -21,14 +21,15 @@
   <main class="wrap">
     <article class="card">
       <h1>Privacy Policy for AnchorYou</h1>
-      <p class="meta">Package: <code>com.anchoryou.app</code> &middot; Effective date: December 28, 2026 &middot; Developer: Dmitrii Puntusov</p>
+      <p class="meta">Package: <code>com.anchoryou.app</code> &middot; Effective date: December 29, 2026 &middot; Developer: Dmitrii Puntusov</p>
 
       <p>AnchorYou is designed as a <strong>private, local-first Android application</strong>. The app does not require user accounts, does not display advertisements, and does not collect analytics, telemetry, crash reports, or personal data. This policy also covers the AnchorYou landing page, including the optional Google Play closed-testing application form described in Section 2.</p>
 
       <h2>1. Data Stored on Your Device</h2>
       <p>All tasks, focus session logs, app usage baselines, intervention rules, soundscape preferences, and audit history are stored locally on your device inside AnchorYou's private Room database. Android cloud backup is disabled (<code>allowBackup="false"</code>).</p>
 
-      <h2>2. Google Play Closed-Testing Applications (Landing Page Only)</h2>
+      <p>The AnchorYou release page itself has no analytics, cookies, or third-party requests. Opening the Google Play closed-testing form, GitHub release links, Obtainium redirect, or provider key links navigates to those third-party sites under their own policies.</p>
+    <h2>2. Google Play Closed-Testing Applications (Landing Page Only)</h2>
       <p>If you apply to join AnchorYou's Google Play closed test through the form on the landing page, Google collects the email address of the Google account you are signed in with and your form response. We store the email address in a private Google Sheet and use it only to add your Google account to the Google Play closed-testing tester list and send you the opt-in link and related testing instructions. We do not use it for marketing or share it except with Google Play as needed for the closed test. The form is hosted by Google and handled with Google Forms, Google Sheets, Gmail/Apps Script, and Google Play, so Google's handling of your Google account data also follows Google's own privacy policy. You can request removal from the tester list at any time via the issue tracker in Section 8.</p>
 
       <h2>3. Permissions Used</h2>
@@ -46,7 +47,7 @@
       <p>AnchorYou works completely offline out of the box using its built-in rule-based coach and bundled CC0 soundscapes. Network access is used only if you explicitly choose one of the following optional features:</p>
       <ul>
         <li><strong>Offline Voice Model Downloads:</strong> If you choose to download an on-device speech recognition model, your device downloads model files directly from Hugging Face (<code>huggingface.co</code>).</li>
-        <li><strong>Bring-Your-Own-Key (BYOK) AI Coach / Voice:</strong> Disabled by default. If you configure your own API key and endpoint (e.g., Google Gemini, OpenCode Go, or a local Ollama server), minimal structured context or voice audio is sent directly from your device to that endpoint under your own account and that provider's privacy policy.</li>
+        <li><strong>Bring-Your-Own-Key (BYOK) AI Coach / Voice:</strong> Disabled by default. If you configure your own API key and endpoint (e.g., Google Gemini, OpenRouter, OpenCode Go, OpenCode Console, or a local Ollama/OpenAI-compatible server), minimal structured context or voice audio is sent directly from your device to that endpoint under your own account and that provider's privacy policy. API keys are bound to the provider preset and base URL they were saved for; a saved key is never sent to a different provider or changed endpoint without re-entering it.</li>
         <li><strong>Obsidian Second Brain Vault (optional):</strong> Uses Android Storage Access Framework to read and write Markdown files only inside the folder you explicitly select on your device.</li>
       </ul>
 
