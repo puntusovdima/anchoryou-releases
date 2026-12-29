@@ -1,0 +1,3 @@
+- Coach fixes: greetings, thanks and questions no longer become tasks. "What are my tasks?" lists your queue; "start wind down" and "turn on guardrail mode" no longer start a focus session; "guard Instagram 30 minutes a day" sets a daily goal; observations stay in Inbox.
+- OpenCode Go: default DeepSeek Flash model is deepseek-v4.1-flash; longer timeout and a reasoning-safe connection test.
+- Security: stricter provider URL and note-path validation, plus stronger release hash checks.
