@@ -970,7 +970,7 @@ code {
 /* ---------- Footer ---------- */
 
 .site-footer {
-  padding: 56px 0 48px;
+  padding: 48px 0 42px;
   border-top: 1px solid rgba(248, 243, 231, 0.08);
   background: var(--forest-deep);
   color: rgba(248, 243, 231, 0.76);
@@ -1150,6 +1150,39 @@ code {
 
   .brand-name {
     font-size: 1.2rem;
+  }
+}
+
+/* Desktop: the centered footer collapses into one thin horizontal strip. */
+@media (min-width: 741px) {
+  .site-footer {
+    padding: 20px 0;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 26px;
+  }
+
+  .footer-brand {
+    gap: 10px;
+    font-size: 1.18rem;
+  }
+
+  .footer-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .footer-links {
+    gap: 6px 22px;
+    font-size: 0.82rem;
+  }
+
+  .footer-note {
+    font-size: 0.72rem;
   }
 }
 
