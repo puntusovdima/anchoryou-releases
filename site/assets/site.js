@@ -26,12 +26,26 @@
     }, 2200);
   }
 
-  // Header: transparent over the hero, solid glass once the page scrolls.
+  // Header: transparent over the hero, solid once scrolled, and folds away while
+  // reading down so the page gets the full viewport. Any upward scroll brings it back.
   var header = document.querySelector('[data-header]');
   if (header) {
+    var lastHeaderY = window.scrollY;
     var headerTicking = false;
     var updateHeader = function () {
-      header.classList.toggle('is-scrolled', window.scrollY > 16);
+      var y = Math.max(0, window.scrollY);
+      var atTop = y <= 16;
+      header.classList.toggle('is-scrolled', !atTop);
+      if (reduceMotion || atTop) {
+        header.classList.remove('is-hidden');
+        lastHeaderY = y;
+      } else if (y > lastHeaderY + 8 && y > 88) {
+        header.classList.add('is-hidden');
+        lastHeaderY = y;
+      } else if (y < lastHeaderY - 8) {
+        header.classList.remove('is-hidden');
+        lastHeaderY = y;
+      }
       headerTicking = false;
     };
     window.addEventListener('scroll', function () {

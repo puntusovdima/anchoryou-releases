@@ -227,7 +227,18 @@ code {
   box-shadow: 0 14px 44px rgba(3, 14, 11, 0.32);
   color: var(--ivory);
   --focus: var(--lime);
-  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+/* Folded away while scrolling down; returns on scroll up or keyboard focus. */
+.site-header.is-hidden {
+  box-shadow: none;
+  transform: translateY(-105%);
+}
+
+.site-header:focus-within {
+  transform: none;
 }
 
 /* Floats transparently over the hero until the page scrolls. */
@@ -1155,6 +1166,10 @@ code {
   }
 
   .btn {
+    transition: none;
+  }
+
+  .site-header {
     transition: none;
   }
 
