@@ -227,7 +227,18 @@ code {
   box-shadow: 0 14px 44px rgba(3, 14, 11, 0.32);
   color: var(--ivory);
   --focus: var(--lime);
-  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+/* Folded away while scrolling down; returns on scroll up or keyboard focus. */
+.site-header.is-hidden {
+  box-shadow: none;
+  transform: translateY(-105%);
+}
+
+.site-header:focus-within {
+  transform: none;
 }
 
 /* Floats transparently over the hero until the page scrolls. */
@@ -959,41 +970,43 @@ code {
 /* ---------- Footer ---------- */
 
 .site-footer {
-  padding: 36px 0 32px;
+  padding: 48px 0 42px;
   border-top: 1px solid rgba(248, 243, 231, 0.08);
   background: var(--forest-deep);
   color: rgba(248, 243, 231, 0.76);
   --focus: var(--lime);
+  text-align: center;
 }
 
 .footer-inner {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
 }
 
 .footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   color: var(--ivory);
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: 1.34rem;
   text-decoration: none;
 }
 
 .footer-logo {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
-  font-size: 0.84rem;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 28px;
+  font-size: 0.85rem;
 }
 
 .footer-links a,
@@ -1001,10 +1014,11 @@ code {
   border: 0;
   padding: 0;
   background: none;
-  color: rgba(248, 243, 231, 0.78);
+  color: rgba(248, 243, 231, 0.74);
   font: inherit;
   text-decoration: none;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
 
 .footer-links a:hover,
@@ -1013,10 +1027,10 @@ code {
 }
 
 .footer-note {
-  width: 100%;
-  margin: 2px 0 0;
-  color: rgba(248, 243, 231, 0.5);
-  font-size: 0.76rem;
+  margin: 0;
+  color: rgba(248, 243, 231, 0.46);
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
 }
 
 /* ---------- Responsive ---------- */
@@ -1139,6 +1153,39 @@ code {
   }
 }
 
+/* Desktop: the centered footer collapses into one thin horizontal strip. */
+@media (min-width: 741px) {
+  .site-footer {
+    padding: 20px 0;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 26px;
+  }
+
+  .footer-brand {
+    gap: 10px;
+    font-size: 1.18rem;
+  }
+
+  .footer-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .footer-links {
+    gap: 6px 22px;
+    font-size: 0.82rem;
+  }
+
+  .footer-note {
+    font-size: 0.72rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1155,6 +1202,10 @@ code {
   }
 
   .btn {
+    transition: none;
+  }
+
+  .site-header {
     transition: none;
   }
 

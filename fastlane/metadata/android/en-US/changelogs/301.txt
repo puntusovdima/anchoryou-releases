@@ -1,0 +1,3 @@
+- New recommended offline voice model: TinyASR (int8) for English — Telegram's compact 66M-parameter recognizer. 65 MB download, smaller and faster than Whisper Base.
+- Whisper Base, Parakeet, GigaAM, SenseVoice and Whisper Small remain available under Settings → Voice → Offline models.
+- Updated on-device sherpa-onnx runtime with TinyASR support.
