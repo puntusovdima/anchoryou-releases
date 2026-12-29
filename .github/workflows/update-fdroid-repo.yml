@@ -143,6 +143,18 @@ jobs:
         with:
           path: _site
 
+      - name: Compute unique Pages build version
+        id: pages_build
+        shell: bash
+        run: |
+          # actions/deploy-pages keys a deployment by GITHUB_SHA. A new release cut from an
+          # unchanged site source tree would reuse the same deployment version and be ignored;
+          # derive a unique 40-hex build version per run instead.
+          BUILD_VERSION=$(python3 -c 'import hashlib, os; print(hashlib.sha1((os.environ["GITHUB_SHA"] + os.environ["GITHUB_RUN_ID"] + os.environ["GITHUB_RUN_ATTEMPT"]).encode()).hexdigest())')
+          echo "build_version=${BUILD_VERSION}" >> "$GITHUB_OUTPUT"
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        env:
+          GITHUB_SHA: ${{ steps.pages_build.outputs.build_version }}
