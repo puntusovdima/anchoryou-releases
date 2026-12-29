@@ -1,0 +1,4 @@
+Stricter focus guardrails: the pause screen can no longer be bypassed with Home, and Coach cannot shorten or weaken an active Strict session.
+More reliable Second Brain saves: failed vault writes stay pending instead of claiming success, and vault switching is isolated.
+Broader observations: thoughts mentioning blocking, focus or "I got" are saved as notes instead of changing rules.
+Pause freezes timers correctly, calendar times parse reliably, and offline voice models are integrity-checked.
