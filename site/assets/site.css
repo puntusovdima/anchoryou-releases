@@ -271,28 +271,27 @@ code {
   text-decoration: none;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
+/* Real AnchorYou emblem, cut out from its black background into an alpha mask
+   (assets/logo-mark.png) and tinted with a warm gold gradient. */
+.brand-mark,
+.footer-logo,
+.anchor-mark {
+  display: block;
   flex: none;
-  border: 1px solid rgba(233, 195, 122, 0.55);
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 22%, #1d4e41, #0a2a22 74%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 5px 16px rgba(0, 0, 0, 0.3);
-  color: var(--gold);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  background: linear-gradient(155deg, #f7e2b4 0%, #e8c27c 48%, #c99946 100%);
+  -webkit-mask: url("logo-mark.png") center / contain no-repeat;
+  mask: url("logo-mark.png") center / contain no-repeat;
 }
 
-.brand-mark svg {
-  display: block;
-  width: 19px;
-  height: 19px;
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+  transition: transform 0.25s ease, filter 0.25s ease;
 }
 
 .brand:hover .brand-mark {
-  border-color: var(--gold);
+  filter: drop-shadow(0 4px 10px rgba(233, 195, 122, 0.28));
   transform: translateY(-1px) rotate(-5deg);
 }
 
@@ -652,10 +651,9 @@ code {
 }
 
 .privacy-band .anchor-mark {
-  width: 30px;
-  height: 30px;
-  margin-bottom: 18px;
-  color: var(--gold);
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
 }
 
 .privacy-band h2 {
@@ -986,10 +984,9 @@ code {
   text-decoration: none;
 }
 
-.footer-brand svg {
-  width: 18px;
-  height: 18px;
-  color: var(--gold);
+.footer-logo {
+  width: 38px;
+  height: 38px;
 }
 
 .footer-links {
@@ -1072,13 +1069,8 @@ code {
   }
 
   .brand-mark {
-    width: 32px;
-    height: 32px;
-  }
-
-  .brand-mark svg {
-    width: 17px;
-    height: 17px;
+    width: 38px;
+    height: 38px;
   }
 
   .brand-name {
