@@ -1,0 +1,3 @@
+- Coach to Obsidian: capture an observation, review it, and save it as a note with links to real notes in your vault. A new guide shows how to colour your Obsidian graph.
+- AI providers: refreshed presets for Gemini, OpenRouter free, OpenCode Go, OpenCode Console and Ollama. Keys stay bound to one provider and endpoint, and tests check for a real reply.
+- Notes with a UTF-8 BOM now parse, and new Inbox notes stay in the right file.
