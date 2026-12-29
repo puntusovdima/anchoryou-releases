@@ -1,169 +1,281 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AnchorYou — Downloads, Obtainium &amp; F-Droid</title>
-  <style>
-    :root {
-      --bg: #f7f5f0;
-      --card: #ffffff;
-      --ink: #1e1d1a;
-      --muted: #656157;
-      --border: #e5e0d5;
-      --accent: #2c4a3e;
-      --accent-hover: #21382f;
-      --code-bg: #f1ede4;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-    }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 40px 20px 64px;
-    }
-    header {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-    header img {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-    }
-    h1 {
-      margin: 0;
-      font-size: 2rem;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin-bottom: 16px;
-    }
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.15rem;
-    }
-    .card p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
-      cursor: pointer;
-    }
-    .btn:hover { background: var(--accent-hover); }
-    .btn.secondary {
-      background: transparent;
-      color: var(--accent);
-    }
-    .btn.secondary:hover { background: var(--code-bg); }
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
-      background: var(--code-bg);
-      padding: 8px 10px;
-      border-radius: 8px;
-      overflow-wrap: anywhere;
-      display: block;
-      margin-top: 8px;
-      color: var(--ink);
-    }
-    footer {
-      margin-top: 32px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    footer a { color: var(--accent); }
-  </style>
+  <title>AnchorYou — free app for free minds</title>
+  <meta name="description" content="AnchorYou is a free, local-first Android app for regaining control of your attention: adaptive guardrails, focus sessions and soundscapes, one task at a time, and a Coach that writes linked Obsidian notes. Closed testing is open on Google Play." />
+  <meta name="theme-color" content="#071f1a" />
+  <meta property="og:title" content="AnchorYou — free app for free minds" />
+  <meta property="og:description" content="Local-first adaptive focus for Android. Free. No ads. No accounts. No trackers. Join the closed test or install a signed APK." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://puntusovdima.github.io/anchoryou-releases/" />
+  <meta property="og:image" content="https://puntusovdima.github.io/anchoryou-releases/assets/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AnchorYou — free app for free minds. A 40-second film and closed testing on Google Play." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="icon.png" type="image/png" />
+  <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <img src="icon.png" alt="AnchorYou app icon" />
-      <div>
-        <h1>AnchorYou</h1>
-        <p class="subtitle">Local-first adaptive focus, app blocking, Pomodoro soundscapes &amp; Second Brain.</p>
-      </div>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <section class="card" id="google-play">
-      <h2>Google Play Closed Testing</h2>
-      <p>AnchorYou is not public on Google Play yet. Apply to join the closed test with the Google account you use on Google Play — you'll need an Android phone and to stay opted in for 14 days. We add testers in batches and email your opt-in link once your account is active.</p>
-      <div class="btn-row">
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdZW5_jer15PlYhMSwApd6zTZirvSpvJnzjsP5xBEygyQ0Ocg/viewform" target="_blank" rel="noopener">Apply for closed testing</a>
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="AnchorYou — back to top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">AnchorYou</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#preview">Preview</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a class="btn btn-lime header-cta" href="#google-play">
+        <span>Join closed test</span>
+        <svg class="cta-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.75 12.75 8 8.5 12.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: one call to action + the 40-second film -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <h1 id="hero-title">free app<br /><em>for free minds</em></h1>
+          <p class="lede">Gentle guardrails for your attention, calm focus sessions, and a Coach that keeps your thoughts in your own Obsidian vault.</p>
+          <div class="actions">
+            <a class="btn btn-lime" href="https://docs.google.com/forms/d/e/1FAIpQLSdZW5_jer15PlYhMSwApd6zTZirvSpvJnzjsP5xBEygyQ0Ocg/viewform" target="_blank" rel="noopener noreferrer">Join the closed test</a>
+            <a class="btn btn-ghost" href="#download">Download APK</a>
+          </div>
+          <p class="fineprint">Closed testing on Google Play · Android 9+ · No ads · No accounts · No trackers</p>
+        </div>
+
+        <div class="hero-film reveal" id="film">
+          <div class="film-frame">
+            <video data-promo preload="none" playsinline poster="assets/promo-poster.jpg" width="720" height="1280" aria-label="AnchorYou — 40-second film">
+              <source src="assets/promo.mp4" type="video/mp4" />
+              <track kind="captions" src="assets/promo.en.vtt" srclang="en" label="English" default />
+              <p>Your browser cannot play this video. <a href="assets/promo.mp4">Download the film (MP4, 2.9 MB)</a>.</p>
+            </video>
+            <button class="film-play" type="button" data-play-promo aria-label="Play the AnchorYou film">
+              <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 1.4v9.2L10.6 6z" fill="currentColor"/></svg>
+              <span class="film-play-label">Play film · 0:40</span>
+            </button>
+          </div>
+          <p class="film-note">40 seconds · sound on · loads only when you press play</p>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Direct APK Download</h2>
-      <p>Grab the latest signed APK directly from GitHub Releases (<code>arm64-v8a</code> recommended for most phones). Verify integrity using <code>SHA256SUMS.txt</code>.</p>
-      <div class="btn-row">
-        <a class="btn" href="https://github.com/puntusovdima/anchoryou-releases/releases/latest">Latest GitHub Release</a>
-        <a class="btn secondary" href="https://github.com/puntusovdima/anchoryou-releases/releases">All Releases</a>
+    <!-- Clickable preview of the real app -->
+    <section class="section preview" id="preview" aria-labelledby="preview-title">
+      <div class="container">
+        <div class="preview-head reveal">
+          <h2 id="preview-title">Less noise.<br /><em>More of what matters.</em></h2>
+        </div>
+
+        <div class="reveal">
+          <div class="tour-tabs" role="tablist" aria-label="AnchorYou app preview" data-tabs>
+            <button class="tab" type="button" role="tab" id="tab-guardrails" aria-controls="panel-guardrails" aria-selected="true" tabindex="0">Guardrails</button>
+            <button class="tab" type="button" role="tab" id="tab-focus" aria-controls="panel-focus" aria-selected="false" tabindex="-1">Focus &amp; soundscapes</button>
+            <button class="tab" type="button" role="tab" id="tab-today" aria-controls="panel-today" aria-selected="false" tabindex="-1">One task at a time</button>
+            <button class="tab" type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1">Coach → Obsidian</button>
+          </div>
+
+          <div class="tour-panel" role="tabpanel" id="panel-guardrails" aria-labelledby="tab-guardrails" tabindex="0">
+            <div class="tour-copy">
+              <h3>It learns when you usually stop.</h3>
+              <p>AnchorYou learns your own stopping point for each app on this phone, notices when you drift, and offers a calm way back — gently, or firmly if you chose Strict.</p>
+              <ul class="tour-points">
+                <li>Awareness, Guardrail, and Strict modes</li>
+                <li>Per-app baselines computed on-device</li>
+                <li>Emergency Access always available</li>
+              </ul>
+            </div>
+            <div class="tour-stage">
+              <div class="phone tour-phone">
+                <img src="assets/screens/apps.webp" width="720" height="1600" decoding="async" alt="AnchorYou Apps screen: guarded apps, blocked sites, and active focus schedules." />
+              </div>
+            </div>
+          </div>
+
+          <div class="tour-panel" role="tabpanel" id="panel-focus" aria-labelledby="tab-focus" tabindex="0" hidden>
+            <div class="tour-copy">
+              <h3>Focus sessions that breathe.</h3>
+              <p>Start a Deep Work, Pomodoro, or open session. Guarded apps wait while the timer runs, and the sound stops when the session does.</p>
+              <ul class="tour-points">
+                <li>Deep Work, Pomodoro, and open timers</li>
+                <li>Rain, forest, ocean, and night layers — bundled CC0</li>
+                <li>Guardrail or Strict boundaries you choose</li>
+              </ul>
+            </div>
+            <div class="tour-stage">
+              <div class="phone tour-phone">
+                <img src="assets/screens/focus.webp" width="720" height="1600" decoding="async" alt="AnchorYou Today screen during a 45-minute Deep Work session in Guardrail mode." />
+              </div>
+            </div>
+          </div>
+
+          <div class="tour-panel" role="tabpanel" id="panel-today" aria-labelledby="tab-today" tabindex="0" hidden>
+            <div class="tour-copy">
+              <h3>One task at a time.</h3>
+              <p>Today is a single queue. The top task is the only thing in focus; everything else waits, quietly blurred, until you are ready.</p>
+              <ul class="tour-points">
+                <li>Drag a task to the top to focus it</li>
+                <li>Swipe across a title to finish it</li>
+                <li>Inline checklists, Tomorrow, and Later</li>
+              </ul>
+            </div>
+            <div class="tour-stage">
+              <div class="phone tour-phone">
+                <img src="assets/screens/today.webp" width="720" height="1600" decoding="async" alt="AnchorYou Today screen: one active task, a blurred queue, and a Start focus button." />
+              </div>
+            </div>
+          </div>
+
+          <div class="tour-panel" role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" tabindex="0" hidden>
+            <div class="tour-copy">
+              <h3>For your deepest thoughts.</h3>
+              <p>Say what you noticed. Coach keeps your words, suggests a title, links notes that already exist in your Obsidian vault, and saves only after you review.</p>
+              <ul class="tour-points">
+                <li>Works offline — no API key needed</li>
+                <li>Every wikilink resolves to a real note in your vault</li>
+                <li>Gemini, OpenRouter, OpenCode, or Ollama optional</li>
+              </ul>
+            </div>
+            <div class="tour-stage">
+              <div class="phone tour-phone">
+                <img src="assets/screens/coach.webp" width="720" height="1600" decoding="async" alt="AnchorYou Coach sheet showing an offline-captured observation saved to Obsidian, with its six real vault links drawn as a small graph." />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <span class="mono">App Signing SHA-256: 11:45:8C:45:7B:FB:3D:17:CB:04:D1:C6:B7:F7:C7:19:A4:00:8A:EF:1D:A3:6D:24:E4:1E:83:4A:F3:E7:3A:9E</span>
     </section>
 
-    <section class="card">
-      <h2>Obtainium</h2>
-      <p>Track and auto-update signed APKs directly from GitHub Releases with architecture filtering.</p>
-      <div class="btn-row">
-        <a class="btn" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/puntusovdima/anchoryou-releases">Add to Obtainium</a>
-        <a class="btn secondary" href="obtainium.json" download="anchoryou-obtainium.json">Download Config JSON</a>
+    <!-- Privacy band -->
+    <section class="privacy-band" id="privacy" aria-labelledby="privacy-title">
+      <div class="container reveal">
+        <span class="anchor-mark" aria-hidden="true"></span>
+        <h2 id="privacy-title">No ads. No accounts.<br /><em>No trackers.</em></h2>
+        <p class="lead">Tasks, focus history, and the offline Coach work with no connection and no account. If you connect an AI provider, your phone talks to it directly with a key encrypted on-device. Obsidian notes stay in the folder you choose.</p>
+        <p class="small">No analytics on this page or in the app. <a href="privacy-policy.html">Read the privacy policy</a>.</p>
       </div>
     </section>
 
-    <section class="card">
-      <h2>F-Droid Repository</h2>
-      <p>Add AnchorYou's signed self-hosted F-Droid repository to F-Droid, Droid-ify, or Neo Store.</p>
-      <div class="btn-row">
-        <a class="btn" href="fdroidrepos://puntusovdima.github.io/anchoryou-releases/fdroid/repo?fingerprint=FD7990058DE363645ADEE9F8C09611AE30AE91C07B6A2A1EBABCFCA14639634A">Add to F-Droid</a>
-        <button class="btn secondary" type="button" onclick="navigator.clipboard.writeText('https://puntusovdima.github.io/anchoryou-releases/fdroid/repo')">Copy Repo URL</button>
-      </div>
-      <span class="mono">https://puntusovdima.github.io/anchoryou-releases/fdroid/repo</span>
-      <span class="mono">Fingerprint: FD7990058DE363645ADEE9F8C09611AE30AE91C07B6A2A1EBABCFCA14639634A</span>
-    </section>
+    <!-- Download & closed testing -->
+    <section class="section download" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="download-title">Try it first.<br /><em>Free on Android.</em></h2>
+          <p class="lead">Closed testing on Google Play is the best way to start. Prefer to install it yourself? Every APK is signed and verifiable.</p>
+        </div>
 
-    <footer>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="https://github.com/puntusovdima/anchoryou-releases">Releases Repo</a>
-      <a href="https://github.com/puntusovdima/anchoryou-releases/issues">Report an Issue</a>
-    </footer>
+        <div class="download-grid">
+          <article class="play-card reveal" id="google-play" aria-labelledby="play-title">
+            <h3 id="play-title">Test AnchorYou<br /><em>on Google Play.</em></h3>
+            <p>AnchorYou is not public on Google Play yet. Apply with the Google account you use on Play; testers are added in batches and receive an opt-in link by email. Plan to stay opted in for 14 days.</p>
+            <a class="btn btn-lime" href="https://docs.google.com/forms/d/e/1FAIpQLSdZW5_jer15PlYhMSwApd6zTZirvSpvJnzjsP5xBEygyQ0Ocg/viewform" target="_blank" rel="noopener noreferrer">Apply for closed testing</a>
+            <p class="fineprint">Free · Takes about a minute · No payment details</p>
+            <ul class="play-list">
+              <li>You need an Android phone and a Google account.</li>
+              <li>You can leave the test at any time from Google Play.</li>
+            </ul>
+          </article>
+
+          <div class="install-stack reveal">
+            <div class="install-row">
+              <h3>Direct APK</h3>
+              <p>Download the latest signed release from GitHub. Package: <code>com.anchoryou.app</code>.</p>
+              <div class="btn-row">
+                <a class="btn btn-small btn-outline" href="https://github.com/puntusovdima/anchoryou-releases/releases/latest" target="_blank" rel="noopener noreferrer">Latest GitHub release</a>
+                <a class="btn btn-small btn-outline" href="https://github.com/puntusovdima/anchoryou-releases/releases" target="_blank" rel="noopener noreferrer">All releases</a>
+              </div>
+              <details class="install-details">
+                <summary>Which APK do I need?</summary>
+                <table class="apk-table">
+                  <thead>
+                    <tr><th scope="col">Device</th><th scope="col">File</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Most modern phones</td><td><code>anchoryou-vX.Y.Z-arm64-v8a.apk</code></td></tr>
+                    <tr><td>Older 32-bit phones</td><td><code>anchoryou-vX.Y.Z-armeabi-v7a.apk</code></td></tr>
+                    <tr><td>Emulators &amp; x86_64</td><td><code>anchoryou-vX.Y.Z-x86_64.apk</code></td></tr>
+                    <tr><td>Any device (larger)</td><td><code>anchoryou-vX.Y.Z-universal.apk</code></td></tr>
+                  </tbody>
+                </table>
+                <p>Verify downloads against <code>SHA256SUMS.txt</code> attached to each release.</p>
+              </details>
+            </div>
+
+            <div class="install-row">
+              <h3>Obtainium</h3>
+              <p>Follow GitHub releases and auto-update signed APKs with architecture filtering.</p>
+              <div class="btn-row">
+                <a class="btn btn-small btn-outline" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522com.anchoryou.app%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fpuntusovdima%252Fanchoryou-releases%2522%252C%2522author%2522%253A%2522puntusovdima%2522%252C%2522name%2522%253A%2522AnchorYou%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522includePrereleases%255C%2522%253Afalse%252C%255C%2522fallbackToOlderReleases%255C%2522%253Atrue%252C%255C%2522filterReleaseTitlesByRegEx%255C%2522%253A%255C%2522%255C%2522%252C%255C%2522filterReleaseNotesByRegEx%255C%2522%253A%255C%2522%255C%2522%252C%255C%2522verifyLatestTag%255C%2522%253Afalse%252C%255C%2522dontSortReleasesList%255C%2522%253Afalse%252C%255C%2522useLatestAssetDateAsReleaseDate%255C%2522%253Afalse%252C%255C%2522trackOnly%255C%2522%253Afalse%252C%255C%2522versionExtractionRegEx%255C%2522%253A%255C%2522%255C%2522%252C%255C%2522matchGroupToUse%255C%2522%253A%255C%2522%255C%2522%252C%255C%2522versionDetection%255C%2522%253Afalse%252C%255C%2522releaseDateAsVersion%255C%2522%253Afalse%252C%255C%2522useVersionCodeAsOSVersion%255C%2522%253Afalse%252C%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522anchoryou-v.%252A%255C%255C%255C%255C.apk%2524%255C%2522%252C%255C%2522invertAPKFilter%255C%2522%253Afalse%252C%255C%2522autoApkFilterByArch%255C%2522%253Atrue%252C%255C%2522appName%255C%2522%253A%255C%2522AnchorYou%255C%2522%252C%255C%2522shizukuPretendToBeGooglePlay%255C%2522%253Afalse%252C%255C%2522allowInsecure%255C%2522%253Afalse%252C%255C%2522exemptFromBackgroundUpdates%255C%2522%253Afalse%252C%255C%2522skipUpdateNotifications%255C%2522%253Afalse%252C%255C%2522about%255C%2522%253A%255C%2522Local-first%2520adaptive%2520focus%252C%2520app%2520blocking%252C%2520Pomodoro%2520soundscapes%2520%2526%2520Second%2520Brain.%255C%2522%257D%2522%257D" target="_blank" rel="noopener noreferrer">Add with settings</a>
+                <a class="btn btn-small btn-outline" href="obtainium.json" download="anchoryou-obtainium.json">Import config JSON</a>
+              </div>
+              <p class="fineprint" style="color: var(--ink-soft); margin-top: 10px;">In Obtainium, import the JSON via <em>Import/Export → Obtainium import</em>, or add <code>github.com/puntusovdima/anchoryou-releases</code> manually with <em>Filter APKs by architecture</em>.</p>
+            </div>
+
+            <div class="install-row">
+              <h3>Self-hosted F-Droid</h3>
+              <p>Add AnchorYou’s signed repository to F-Droid, Droid-ify, or Neo Store.</p>
+              <div class="btn-row">
+                <a class="btn btn-small btn-outline" href="fdroidrepos://puntusovdima.github.io/anchoryou-releases/fdroid/repo?fingerprint=FD7990058DE363645ADEE9F8C09611AE30AE91C07B6A2A1EBABCFCA14639634A">Add to F-Droid</a>
+                <button class="btn btn-small btn-outline" type="button" data-copy="https://puntusovdima.github.io/anchoryou-releases/fdroid/repo" data-label="F-Droid repo URL" data-live="copy-status">Copy repo URL</button>
+              </div>
+              <div class="mono-row">
+                <span class="mono">https://puntusovdima.github.io/anchoryou-releases/fdroid/repo</span>
+              </div>
+              <div class="mono-row">
+                <span class="mono">Fingerprint: FD7990058DE363645ADEE9F8C09611AE30AE91C07B6A2A1EBABCFCA14639634A</span>
+                <button class="copy-btn" type="button" data-copy="FD7990058DE363645ADEE9F8C09611AE30AE91C07B6A2A1EBABCFCA14639634A" data-label="F-Droid fingerprint" data-live="copy-status">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="download-meta reveal">
+          <div>
+            <h3>Signing certificate · SHA-256</h3>
+            <p>All official AnchorYou APKs share this release certificate.</p>
+            <div class="mono-row">
+              <span class="mono">11:45:8C:45:7B:FB:3D:17:CB:04:D1:C6:B7:F7:C7:19:A4:00:8A:EF:1D:A3:6D:24:E4:1E:83:4A:F3:E7:3A:9E</span>
+              <button class="copy-btn" type="button" data-copy="11:45:8C:45:7B:FB:3D:17:CB:04:D1:C6:B7:F7:C7:19:A4:00:8A:EF:1D:A3:6D:24:E4:1E:83:4A:F3:E7:3A:9E" data-label="signing certificate fingerprint" data-live="copy-status">Copy</button>
+            </div>
+          </div>
+          <div>
+            <h3>Checksums &amp; support</h3>
+            <p>Every GitHub release ships with <code>SHA256SUMS.txt</code>. Release notes and F-Droid metadata live in the releases repository.</p>
+            <p><a href="https://github.com/puntusovdima/anchoryou-releases" target="_blank" rel="noopener noreferrer">Releases repository →</a> &nbsp; <a href="https://github.com/puntusovdima/anchoryou-releases/issues" target="_blank" rel="noopener noreferrer">Report an issue →</a></p>
+          </div>
+        </div>
+        <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#top" aria-label="AnchorYou — back to top">
+        <span class="footer-logo" aria-hidden="true"></span>
+        <span>AnchorYou</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="https://github.com/puntusovdima/anchoryou-releases" target="_blank" rel="noopener noreferrer">Releases Repo</a>
+        <a href="https://github.com/puntusovdima/anchoryou-releases/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a>
+        <button class="footer-share" type="button" data-share="https://puntusovdima.github.io/anchoryou-releases/">Share this page</button>
+        <a href="#top">Back to top</a>
+      </nav>
+      <p class="footer-note">free app for free minds · No analytics, cookies, or third-party requests · Updated December 2026</p>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

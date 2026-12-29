@@ -77,7 +77,7 @@ jobs:
           repo_url: "https://puntusovdima.github.io/anchoryou-releases/fdroid/repo"
           repo_name: "AnchorYou"
           repo_description: "Self-hosted F-Droid repository for AnchorYou signed Android releases."
-          archive_older: 3
+          archive_older: 0   # keep every ABI APK indexed (universal has a lower versionCode than the per-ABI builds)
           sdk_path: "${ANDROID_HOME}"
           keystore: "${RUNNER_TEMP}/fdroid-repo.jks"
           keystorepass: "${FDROID_KEYSTORE_PASSWORD}"
